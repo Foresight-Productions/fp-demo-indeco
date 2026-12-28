@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<!--
+InDeco Precision Tune and Towing, Moses Lake WA. Spec demo by Foresight Productions.
+Idea: the page is stuck. The word STUCK is sunk in dune sand; one strap goes tight and hauls it out, and it was UNSTUCK all along.
+Motion verb: winch. One steady pull, in jerks, with sand running off. Nothing else on the page moves.
+Signature moment: the strap snaps straight, the letters climb out of the sand from the strap end back, and UN surfaces with them.
+Material: no usable photos (theirs are stock or cannot be confirmed), so it is type, light and sand. One WebGL2 pass lights a sand surface with the letters as relief. It draws only while the page scrolls. Without WebGL a still of the same scene shows.
+Font: Saira, squeezed and heavy for the letters, normal for reading. Colors: dune sand, evening shadow blue, recovery strap red.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InDeco Precision Tune and Towing | Moses Lake, WA</title>
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta name="description" content="Stuck in the dunes? Our winch is bigger than your winch. Towing, winch-outs, auto, RV and farm equipment repair, based in Moses Lake. Call (509) 750-2872.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#cbb898">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="InDeco Precision Tune and Towing">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://foresight-productions.github.io/fp-demo-indeco/">
+<meta property="og:title" content="InDeco Precision Tune and Towing | Moses Lake, WA">
+<meta property="og:description" content="Stuck in the dunes? Our winch is bigger than your winch. Towing, winch-outs, auto, RV and farm equipment repair, based in Moses Lake. Call (509) 750-2872.">
+<meta property="og:image" content="https://foresight-productions.github.io/fp-demo-indeco/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The word UNSTUCK in red letters, pulled out of dune sand by a strap">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="InDeco Precision Tune and Towing | Moses Lake, WA">
+<meta name="twitter:description" content="Stuck in the dunes? Our winch is bigger than your winch. Towing, winch-outs, auto, RV and farm equipment repair, based in Moses Lake. Call (509) 750-2872.">
+<meta name="twitter:image" content="https://foresight-productions.github.io/fp-demo-indeco/assets/og.jpg">
+<link rel="preload" href="assets/saira.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "name": "InDeco Precision Tune and Towing", "telephone": "+1-509-750-2872", "email": "indeco.precision.tune@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Moses Lake", "addressRegion": "WA", "postalCode": "98837", "addressCountry": "US"}, "areaServed": ["Moses Lake", "Ephrata", "Quincy", "Warden", "Othello", "Soap Lake", "George", "Royal City", "Mattawa", "Spokane", "Spokane Valley", "Cheney", "Airway Heights", "Pasco", "Kennewick", "Richland", "West Richland", "Wenatchee", "East Wenatchee", "Electric City", "Grand Coulee", "Coulee Dam", "Ritzville", "Odessa", "Wilbur", "Davenport", "Connell", "Lind"]}</script>
+<script>document.documentElement.className=matchMedia('(prefers-reduced-motion:reduce)').matches?'js':'js cine'</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote,fieldset{margin:0;padding:0;border:0}legend{padding:0}ul,ol{list-style:none}a{color:inherit;text-underline-offset:.2em}button,input,select,textarea{font:inherit;color:inherit;border-radius:0}button{cursor:pointer}[hidden]{display:none!important}
+.nb{white-space:nowrap}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.skip{position:absolute;left:12px;top:-90px;z-index:99;background:var(--ink);color:var(--paper);padding:.8rem 1.2rem}.skip:focus{top:12px}
+.tap{display:inline-flex;align-items:center;min-height:44px}.note{min-height:1.5em;font-weight:600}.nav-toggle{display:none}.nav-links a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}.brand{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+.bar{display:none}
+@media(max-width:768px){.nav-toggle{display:inline-grid;place-items:center;width:48px;height:48px;padding:0;margin-right:-10px;border:0;background:none;color:inherit;position:relative;z-index:70}.nav-toggle span{grid-area:1/1;width:28px;height:3px;background:currentColor;transition:transform .35s}.nav-toggle span:first-child{transform:translateY(-5px)}.nav-toggle span:last-child{transform:translateY(5px)}#nav.open .nav-toggle span:first-child{transform:rotate(45deg)}#nav.open .nav-toggle span:last-child{transform:rotate(-45deg)}#nav.open .brand{position:relative;z-index:70}
+#nav .nav-links{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;justify-content:center;overflow-y:auto}#nav.open .nav-links{display:flex}
+.bar{position:fixed;z-index:40;left:0;right:0;bottom:0;display:grid;grid-template-columns:1.35fr 1fr;padding-bottom:env(safe-area-inset-bottom);transition:transform .4s,visibility .4s}.bar>*{display:flex;align-items:center;justify-content:center;min-height:58px;text-decoration:none;border:0}.js .bar.off{transform:translateY(110%);visibility:hidden}html:not(.js) .bar{position:static}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@font-face{font-family:Saira;src:url(assets/saira.woff2) format('woff2');font-weight:100 900;font-stretch:50% 125%;font-display:swap}
+@font-face{font-family:fb;src:local('Arial Narrow'),local('Arial');size-adjust:100%}
+:root{--ink:oklch(.25 .035 262);--ink2:oklch(.33 .045 262);--sand:oklch(.79 .05 78);--pale:oklch(.9 .032 82);--paper:oklch(.955 .016 85);--red:oklch(.52 .195 28);--red2:oklch(.45 .17 28);--pad:clamp(20px,4vw,72px);--e:cubic-bezier(.2,.75,.2,1)}
+html{background:var(--ink);scroll-padding-top:64px}body{font:450 1.12rem/1.5 Saira,fb,sans-serif;color:var(--ink);background:var(--pale)}
+h1,h2,h3,.h,.huge,.q,.read,.num,.else{font-stretch:62%;font-weight:800;line-height:.95;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(3rem,6.6vw,6.6rem)}h3{font-size:clamp(1.9rem,2.7vw,2.7rem)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 1.6rem;border:0;background:var(--red);color:var(--paper);font-weight:700;font-stretch:88%;font-size:1.2rem;line-height:1.1;text-decoration:none;white-space:nowrap;transition:background .2s}.btn:hover{background:var(--red2)}
+.lnk{display:inline-flex;align-items:center;min-height:48px;font-weight:700;font-stretch:88%;text-decoration-thickness:2px;text-underline-offset:.3em}.lnk:hover{text-decoration-thickness:4px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem;margin-top:1.3rem}
+#nav{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 var(--pad);background:var(--ink);color:var(--paper)}
+.brand{font-weight:850;font-stretch:112%;font-size:1.5rem;letter-spacing:-.03em;text-decoration:none}.nav-links{display:flex;gap:2rem}.nav-links a{text-decoration:none;font-weight:600;font-stretch:92%}.nav-links a:hover{text-decoration:underline}.nav-links .tel{font-weight:800}
+/* the pull */
+.ride{position:relative;background:var(--sand)}.stage{position:relative;overflow:hidden;overflow:clip}.still img{width:100%;height:auto;object-fit:cover}
+.cine .ride{height:330svh}.cine .stage{position:sticky;top:0;height:100svh}.cine .still{display:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
+.say{position:absolute;left:var(--pad);right:var(--pad);bottom:5svh;z-index:2}.cine .say::before{content:"";position:absolute;z-index:-1;inset:-1rem calc(var(--pad)*-1 - 50px) calc(-5svh - 50px);background:oklch(.86 .062 80/.8);filter:blur(26px)}.say h1,.say .h{font-size:clamp(2.7rem,6.3vw,6.4rem)}.say p:not(.h){font-size:clamp(1.12rem,1.5vw,1.5rem);line-height:1.35;font-weight:550;max-width:27em;margin-top:.7rem}
+.cine .s2,.cine .s3{visibility:hidden}@media(max-width:768px){.cine .s2,.cine .s3{bottom:calc(58px + 3svh)}.cine .s3 .acts{display:none}}
+html:not(.cine) .stage{padding-top:64px}html:not(.cine) .say{position:static;padding:2rem var(--pad)}
+.lost .still{display:block!important;position:absolute;inset:64px 0 auto}.lost .still img{width:100%;height:auto;object-fit:cover}
+/* what to say */
+.tell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--ink);color:var(--paper)}
+.ask{padding:clamp(3.6rem,10svh,7rem) var(--pad)}.ask h2{max-width:7em}.ask legend,.near label{font-weight:650;font-size:1.12rem;margin-bottom:.6rem}.ask fieldset{margin-top:1.8rem}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.chips label{position:relative;display:block}.chips input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.chips span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:60px;padding:.3rem .4rem;background:var(--ink2);font-weight:700;font-stretch:80%;font-size:1.15rem;line-height:1.05;transition:background .2s,color .2s}.chips label:hover :not(:checked)+span{background:oklch(.41 .05 262)}.chips :checked+span{background:var(--sand);color:var(--ink)}.chips :focus-visible+span{outline:3px solid var(--paper);outline-offset:2px}
+.near{margin-top:1.8rem}.near label{display:block}.near select{width:100%;min-height:58px;padding:0 1rem;background:var(--ink2);border:0;font-weight:650;font-size:1.15rem}
+.card{background:var(--red);padding:clamp(3.6rem,10svh,7rem) var(--pad);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.how{font-weight:600;font-size:1.12rem}.read{font-size:clamp(2.7rem,5.1vw,5.4rem);margin:1.1rem 0 1.4rem}
+.spot{min-height:54px;padding:0 1.2rem;background:none;border:2px solid var(--paper);font-weight:700;font-stretch:88%;transition:background .2s,color .2s}.spot:hover{background:var(--paper);color:var(--red2)}.small{font-size:1rem;margin-top:.5rem}.card .big{margin-top:1.6rem;background:var(--paper);color:var(--red2);font-size:1.45rem;min-height:68px;padding:0 1.8rem}.card .big:hover{background:var(--pale)}.tell :focus-visible{outline-color:var(--paper)}
+.cost{padding:clamp(4rem,12svh,8rem) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:1.2rem 5vw;grid-template-rows:auto 1fr;align-items:start;background:var(--sand)}.cost .huge{font-size:clamp(3rem,7.4vw,7.6rem);grid-row:1/3;grid-column:2;color:var(--ink)}.cost h2{font-size:clamp(1.9rem,2.7vw,2.7rem)}.cost p:last-child{max-width:26em}
+.shop{padding:clamp(4rem,12svh,8rem) var(--pad)}.top{display:grid;grid-template-columns:1.3fr 1fr;gap:1rem 5vw;align-items:end}.top p{max-width:28em}
+.jobs{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4rem 3vw;margin-top:3.4rem}.jobs li{display:flex;flex-direction:column}.jobs p{margin:.7rem 0 .5rem}.jobs a{margin-top:auto}.perks{margin-top:3rem;font-weight:650;font-size:1.2rem;max-width:36em}
+.said{background:var(--ink);color:var(--paper);padding:clamp(4rem,12svh,8rem) var(--pad);display:grid;grid-template-columns:2fr 1fr;gap:3rem 5vw;align-items:end}.said .q{font-size:clamp(3rem,7vw,7.2rem)}.said footer{margin-top:.9rem;color:var(--sand);font-weight:600}
+.towns{padding:clamp(4rem,12svh,8rem) var(--pad)}.towns h2{max-width:10em}.list{font-stretch:75%;font-weight:600;font-size:clamp(1.35rem,2.5vw,2.5rem);line-height:1.28;margin-top:1.6rem;max-width:34em}.else{font-size:clamp(1.9rem,2.7vw,2.7rem);color:var(--red);margin-top:1.3rem}
+.go{background:linear-gradient(oklch(.86 .055 80/.66) 0 0),var(--sand) url(assets/sand.webp) 50% 50%/cover;padding:clamp(4rem,12svh,8rem) var(--pad);display:grid;grid-template-columns:1.35fr 1fr;gap:3rem 5vw;align-items:start}.num{display:block;font-size:clamp(4rem,10.4vw,11.5rem);line-height:1;color:var(--red2);text-decoration:none;white-space:nowrap;margin:.1em 0 0}.go p{font-weight:600}.go .lead>p:first-of-type{margin-top:1.2rem}
+form{background:var(--paper);padding:clamp(1.4rem,2.4vw,2.4rem);display:grid;gap:1rem}form label{font-weight:650}input,textarea{display:block;width:100%;min-height:54px;margin-top:.3rem;padding:.7rem .8rem;border:2px solid var(--ink);background:var(--paper);font-weight:500}
+.foot{background:var(--ink);color:var(--paper);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem 2rem;padding:1.1rem var(--pad)}.foot :focus-visible,#nav :focus-visible,.said :focus-visible{outline-color:var(--paper)}
+.bar{font-weight:700;font-stretch:88%;font-size:1.12rem;color:var(--paper);background:var(--ink)}.bar a:first-child{background:var(--red)}.bar :focus-visible{outline-color:var(--paper);outline-offset:-6px}
+@media(max-width:1000px){.jobs{grid-template-columns:1fr 1fr}.top{grid-template-columns:1fr}}
+@media(max-width:768px){#nav .nav-links{background:var(--ink);gap:.2rem;padding:5rem 20px 2rem}.nav-links a{font-size:2.5rem;font-stretch:62%;font-weight:800;min-height:62px}.nav-links .tel{color:var(--sand)}}
+@media(max-width:900px){.tell,.cost,.said,.go{grid-template-columns:minmax(0,1fr)}.ask{padding-bottom:2rem}.ask fieldset,.near{margin-top:1.2rem}.card{padding:2rem var(--pad) 2.4rem}.read{margin:.6rem 0 1rem}.card .big{width:100%}.cost .huge{grid-row:auto;grid-column:auto}.cost h2{order:-1}.said{gap:2rem}.foot{padding-bottom:1.6rem}.num{font-size:min(17.4vw,9rem)}.jobs{margin-top:2rem}}
+@media(max-width:768px){.cost,.shop,.said,.towns,.go{padding-top:3.4rem;padding-bottom:3.4rem}}
+@media(max-width:560px){.chips{grid-template-columns:1fr 1fr}.chips span{min-height:52px}.jobs{grid-template-columns:1fr;gap:0;margin-top:1.4rem}.jobs li{padding:1rem 0;border-top:2px solid var(--ink)}.jobs p{margin:.35rem 0 0}.perks{margin-top:1.2rem}.said .q{font-size:15vw}.cost .huge{font-size:15vw}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tell">Skip to what to tell the driver</a>
+<header><nav id="nav" aria-label="Main"><a class="brand" href="#top">InDeco</a><div class="nav-links" id="menu"><a href="#tell">I am stuck</a><a href="#shop">Repairs</a><a href="#towns">Towns</a><a href="#go">Get a quote</a><a class="tel" href="tel:+15097502872">(509) 750-2872</a></div><button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></nav></header>
+<main>
+<section class="ride" id="top" aria-label="Unstuck"><div class="stage">
+<picture class="still"><source media="(max-aspect-ratio:1/1)" srcset="assets/still-m.webp" width="860" height="1260"><img src="assets/still.webp" width="1600" height="660" alt="The word UNSTUCK in red letters standing in dune sand, with a strap pulled tight"></picture>
+<canvas aria-hidden="true"></canvas>
+<div class="say s1"><h1>Quit spinning your wheels.</h1><p>Towing, dune winch-outs and repair. Based in Moses Lake, and we go&nbsp;anywhere.</p><div class="acts"><a class="btn" href="tel:+15097502872">Call (509) 750-2872</a></div></div>
+<div class="say s2"><p class="h">Our winch is bigger than your&nbsp;winch.</p></div>
+<div class="say s3"><p class="h">Call. Tell us what you’re stuck&nbsp;in.</p><div class="acts"><a class="btn" href="tel:+15097502872">Call (509) 750-2872</a><a class="lnk" href="#tell">What do I say?</a></div></div>
+</div></section>
+
+<section class="tell" id="tell" aria-labelledby="th"><div class="ask"><h2 id="th">What do I tell the&nbsp;driver?</h2>
+<fieldset><legend>What is stuck?</legend><div class="chips"><label><input type="radio" name="v" value="a car" checked><span>Car</span></label><label><input type="radio" name="v" value="a pickup"><span>Pickup</span></label><label><input type="radio" name="v" value="an RV"><span>RV</span></label><label><input type="radio" name="v" value="a tractor"><span>Tractor</span></label></div></fieldset>
+<fieldset><legend>What is it in?</legend><div class="chips"><label><input type="radio" name="i" value="It is stuck in sand" checked><span>Sand</span></label><label><input type="radio" name="i" value="It is stuck in mud"><span>Mud</span></label><label><input type="radio" name="i" value="It is stuck in water"><span>Water</span></label><label><input type="radio" name="i" value="It quit on the road"><span>Nothing, it quit</span></label></div></fieldset>
+<div class="near"><label for="town">Nearest town</label><select id="town"><optgroup label="Grant County"><option>Moses Lake</option><option>Ephrata</option><option>Quincy</option><option>Warden</option><option>Othello</option><option>Soap Lake</option><option>George</option><option>Royal City</option><option>Mattawa</option></optgroup><optgroup label="Spokane area"><option>Spokane</option><option>Spokane Valley</option><option>Cheney</option><option>Airway Heights</option></optgroup><optgroup label="Tri-Cities"><option>Pasco</option><option>Kennewick</option><option>Richland</option><option>West Richland</option></optgroup><optgroup label="Wenatchee area"><option>Wenatchee</option><option>East Wenatchee</option></optgroup><optgroup label="Grand Coulee area"><option>Electric City</option><option>Grand Coulee</option><option>Coulee Dam</option></optgroup><optgroup label="Nearby"><option>Ritzville</option><option>Odessa</option><option>Wilbur</option><option>Davenport</option><option>Connell</option><option>Lind</option></optgroup></select></div></div>
+<div class="card"><p class="how">Read this out when we pick up.</p><p class="read" id="read" aria-live="polite">I have a car. It is stuck in sand. I am near Moses Lake.</p>
+<button class="spot" type="button" id="spot">Add my exact spot</button><p class="small" id="spotnote">Uses your phone’s location. It stays on your phone.</p>
+<a class="btn big" href="tel:+15097502872">Call (509) 750-2872</a></div></section>
+
+<section class="cost" aria-labelledby="ch"><h2 id="ch">What does it&nbsp;cost?</h2><p class="huge">Sometimes it takes three trucks to get one vehicle&nbsp;out.</p><p>It depends on how bad you’re stuck. Tell us what you’re stuck in, and we’ll tell you what it takes and get you a price.</p></section>
+
+<section class="shop" id="shop" aria-labelledby="sh"><div class="top"><h2 id="sh">Not stuck, just&nbsp;broken?</h2><p>When we’re home, we’re turning wrenches. The shop is our home garage in Moses Lake.</p></div>
+<ul class="jobs">
+<li><h3>Car or truck</h3><p>Diagnostics, engine repair and overhaul, transmissions, brakes, suspension, exhaust and custom work. Oil, tires, tune ups, batteries and coolant too.</p><a class="lnk" href="#go" data-m="I have a car or truck. It is a ___ and it is doing this: ">Ask about a car or truck</a></li>
+<li><h3>RV or motorhome</h3><p>Motorhome repair, roof leaks and air conditioners.</p><a class="lnk" href="#go" data-m="I have an RV or motorhome. It is a ___ and it needs: ">Ask about an RV</a></li>
+<li><h3>Tractor or backhoe</h3><p>Farm equipment repair, and mobile repair when it cannot come to us.</p><a class="lnk" href="#go" data-m="I have a tractor or backhoe. It is a ___ and it stopped doing this: ">Ask about farm equipment</a></li>
+<li><h3>Small engine</h3><p>Tell us what the machine is and what it will or won’t do.</p><a class="lnk" href="#go" data-m="I have a small engine. The machine is a ___ and it will not: ">Ask about a small engine</a></li>
+</ul>
+<p class="perks">Discounts for seniors 55 and up and for veterans. There is a courtesy shuttle and a secure night drop-box.</p></section>
+
+<section class="said" aria-label="Customers"><blockquote><p class="q">“They’ve kept my 2004 Silverado running past 300,000&nbsp;miles.”</p><footer>Daniel G</footer></blockquote><blockquote><p>“Upon completion I was pleasantly surprised when Josh advised me the wheel alignment wasn’t necessary which saved me&nbsp;$90.”</p><footer>Dorin L</footer></blockquote></section>
+
+<section class="towns" id="towns" aria-labelledby="oh"><h2 id="oh">If your town’s on the list, we come to&nbsp;you.</h2><p class="list"><b>Moses Lake</b>, Ephrata, Quincy, Warden, Othello, Soap&nbsp;Lake, George, Royal&nbsp;City, Mattawa, Spokane, Spokane&nbsp;Valley, Cheney, Airway&nbsp;Heights, Pasco, Kennewick, Richland, West&nbsp;Richland, Wenatchee, East&nbsp;Wenatchee, Electric&nbsp;City, Grand&nbsp;Coulee, Coulee&nbsp;Dam, Ritzville, Odessa, Wilbur, Davenport, Connell, Lind</p><p class="else">And if it isn’t, call us&nbsp;anyway.</p></section>
+
+<section class="go" id="go" aria-labelledby="gh"><div class="lead"><h2 id="gh">Save it before you need&nbsp;it.</h2><a class="num" href="tel:+15097502872">(509) 750-2872</a><div class="acts"><a class="btn" href="assets/indeco.vcf" download>Save to my contacts</a></div><p><a class="tap" href="mailto:indeco.precision.tune@gmail.com">indeco.precision.tune@gmail.com</a></p><p>Moses Lake, WA 98837</p></div>
+<form class="send" novalidate><h3>Or get a quote</h3><label>Name<input name="name" autocomplete="name"></label><label>Phone<input name="phone" type="tel" autocomplete="tel"></label><label>What is it, and what is it doing?<textarea name="msg" rows="4"></textarea></label><button class="btn" type="submit">Get a quote</button><p class="note" role="status"></p></form></section>
+</main>
+<div class="bar off"><a href="tel:+15097502872">Call (509) 750-2872</a><a href="#tell">What do I say?</a></div>
+<footer class="foot"><span>InDeco Precision Tune and Towing</span><a class="tap" href="#top">Get stuck again</a></footer>
+<script defer src="assets/lib/gsap.min.js"></script><script defer src="assets/lib/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+var d=document,R=d.documentElement,W=window,$=function(s,r){return(r||d).querySelector(s)},$$=function(s,r){return[].slice.call((r||d).querySelectorAll(s))};
+var n=$('#nav'),t=$('.nav-toggle');function menu(o){n.classList.toggle('open',o);t.setAttribute('aria-expanded',o);t.setAttribute('aria-label',o?'Close menu':'Open menu');d.body.style.overflow=o?'hidden':''}
+t.addEventListener('click',function(){menu(!n.classList.contains('open'))});$$('.nav-links a').forEach(function(a){a.addEventListener('click',function(){menu(false)})});d.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){menu(false);t.focus()}});addEventListener('resize',function(){if(innerWidth>768&&n.classList.contains('open'))menu(false)});
+$('form.send').addEventListener('submit',function(e){e.preventDefault();$('.note',this).textContent='This is a preview, so the form is not connected yet. Call (509) 750-2872.'});
+/* a choice above fills in the message, and never writes over what someone typed */
+var msg=$('form.send textarea');function fill(m){if(m&&(!msg.value||msg._own)){msg.value=m;msg._own=1}}msg.addEventListener('input',function(){this._own=0});$$('[data-m]').forEach(function(a){a.addEventListener('click',function(){fill(a.dataset.m)})});
+/* the call bar waits for the first scroll and steps aside for the form */
+var cb=$('.bar'),gt=$('#go');function calls(){cb.classList.toggle('off',scrollY<innerHeight*.6||gt.getBoundingClientRect().top<innerHeight*.75)}addEventListener('scroll',calls,{passive:true});addEventListener('resize',calls);calls();
+/* sand: one canvas, no library. The surface is lit once and kept; each frame only adds the letters, their shadow and the strap. */
+var SC={sink:0,taut:0,pull:0,dirty:function(){}};
+function startGL(){
+var t0=performance.now(),cv=$('canvas'),g=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'});if(!g)return false;
+var VS='#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0,1);}';
+/* height of the bare sand: long swells, wind ripples with one steep side, loose grains */
+var BAKE=`#version 300 es
+precision highp float;uniform vec2 R;uniform float D;out vec4 o;
+float h1(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*1.7+p.y*.37);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){return ns(p)*.5+ns(p*2.03+7.1)*.27+ns(p*4.1+3.3)*.15+ns(p*8.3+1.7)*.08;}
+float rip(vec2 p){vec2 q=p+vec2(fb(p*.0046)*150.,fb(p*.0058+9.)*110.);q+=vec2(fb(p*.02)*16.,fb(p*.021+4.)*13.);float t=dot(q,vec2(.24,.97))/25.,f=fract(t);
+ float w=f<.68?smoothstep(0.,.68,f):1.-smoothstep(.68,1.,f);float a=mix(.25,1.,smoothstep(.3,.62,fb(p*.0035+31.)));return w*a;}
+float calm(vec2 p){return mix(1.,.16,smoothstep(R.y/D*.6,R.y/D*.76,p.y+fb(p*.004)*60.-30.));}
+float H(vec2 p){return fb(p*.0021)*96.+rip(p)*5.*calm(p)+(ns(mat2(.8,.6,-.6,.8)*p*.29)-.5)*1.+(ns(mat2(.34,.94,-.94,.34)*p*.61+5.)-.5)*.6;}
+void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/D;float a=H(p),b=H(p+vec2(1.,0)),c=H(p+vec2(0,1.));vec2 s=vec2(b-a,c-a);
+ float gr=h1(floor(p*D/max(1.,D*.75)));o=vec4(clamp(s*.42+.5,0.,1.),clamp(fb(p*.0021)*.62+rip(p)*.2*calm(p)+ns(p*.06)*.18,0.,1.),gr);}`;
+var FS=`#version 300 es
+precision highp float;uniform vec2 R,O,E;uniform vec4 B,A;uniform float D,Q,K,G,X,U,Y;uniform sampler2D s,w;out vec4 o;
+/* w: distance to a letter edge, how deep that letter starts, when the strap reaches it */
+vec3 W(vec2 q){vec2 u=q/B.zw,c=clamp(u,0.,1.);vec3 t=texture(w,c).rgb;return vec3(u==c?(t.r-.5)*80.*X:40.,t.g*2.-1.,t.b);}
+float up(vec3 t){float z=t.y-Q*.13;float k=clamp((G-t.z*.58)/.42,0.,1.);k=k*k*(3.-2.*k);return mix(z,1.,k);}
+void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/D;vec4 S=texture(s,vec2(gl_FragCoord.xy/R));float h=(S.b-.48)*.95;vec2 q=p-B.xy;
+ vec3 t=W(q);
+ /* the hole it leaves: the letters swept from where they sat to where they are */
+ float tr=0.;for(int i=0;i<6;i++){vec3 v=W(p-mix(O,B.xy,float(i)/5.));tr=max(tr,smoothstep(16.,-10.,v.x)*step(-.9,v.y));}tr*=smoothstep(0.,.3,G);
+ float zt=up(t),pile=exp(-max(t.x,0.)/13.)*smoothstep(-.5,.1,zt)*(1.-.45*G);
+ float dq=dot(p,E.yx*vec2(1.,-1.));float drag=(sin(dq*.41+S.b*4.)+sin(dq*.93+S.b*7.)*.6)*tr;
+ float hh=h+pile*.26-tr*.34+drag*.016;
+ /* letters stand up and lean away a little, so their sides show */
+ float lift=K,face=0.,side=0.,sh=0.,dep=0.;vec2 fq=q;
+ vec2 qt=q+vec2(0.,1.)*lift*zt;vec3 a=W(qt);float za=up(a);qt=q+vec2(0.,1.)*lift*za;a=W(qt);za=up(a);
+ float fa=smoothstep(.75,-.75,a.x)*smoothstep(hh-.02,hh+.05,za);
+ for(int i=1;i<7;i++){float k=float(i)/6.;vec3 v=W(q+vec2(0.,1.)*lift*mix(za,hh,k));float zv=up(v),c=smoothstep(.75,-.75,v.x)*smoothstep(hh,hh+.05,zv);if(c>side){side=c;dep=k;}}
+ /* evening light from the upper left */
+ vec2 L=vec2(-.83,-.56);for(int i=1;i<11;i++){float d=float(i)*K*.27;vec3 v=W(q+L*d);float zv=(up(v)-hh)*K*2.3;sh=max(sh,smoothstep(1.,-3.,v.x)*smoothstep(0.,14.,zv-d));}
+ vec2 sl=(S.rg-.5)/.42;vec2 mac=vec2(dFdx(hh-h),-dFdy(hh-h))*D*46.;mac=clamp(mac,-1.6,1.6);vec3 n=normalize(vec3(-(sl*1.25+mac),1.));
+ float lit=max(0.,dot(n,normalize(vec3(L,.62))));float ao=1.-.45*exp(-max(t.x,0.)/9.)*smoothstep(0.,.5,zt-hh);
+ vec3 warm=vec3(.885,.785,.635),cold=vec3(.44,.42,.475);
+ float li=lit*(1.-sh*.93);vec3 sand=mix(cold,warm*1.1,smoothstep(-.02,.86,li))*ao;sand*=mix(.95,1.03,S.b);
+ sand+= (S.a-.5)*.085*(.5+li);sand-=step(.978,S.a)*.13*(.3+li);sand+=step(S.a,.014)*.22*li;
+ /* red paint, dusted until the pull shakes it off */
+ float dust=smoothstep(.17,.04,za-hh-(S.b-.5)*.5+(S.a-.5)*.2)*.97;dust=max(dust,smoothstep(.75,1.,S.b+S.a*.18)*(1.-G)*.8);
+ float bev=smoothstep(-5.,0.,a.x);vec2 bn=vec2(dFdx(a.x),-dFdy(a.x));float edge=dot(normalize(bn+1e-4),L)*bev;
+ vec3 red=vec3(.80,.115,.075)*(.9+.2*(1.-qt.y/B.w));red+=edge*vec3(.26,.15,.12);red+=(S.a-.5)*.03;
+ vec3 top=mix(red,sand*.5+warm*.52,clamp(dust,0.,1.));
+ vec3 wall=mix(vec3(.36,.035,.055),vec3(.24,.04,.09),dep);wall=mix(wall,cold*.8,smoothstep(.55,1.,dep)*.55*(S.b+.4));
+ vec3 col=mix(sand,wall,side);col=mix(col,top,fa);
+ /* strap */
+ vec2 r=p-A.xy;float len=dot(r,E),wv=(1.-U)*(sin(len*.021+.6)*20.+sin(len*.047)*7.)*smoothstep(0.,90.,len);float across=dot(r,vec2(-E.y,E.x))-wv*Y;float hw=Y*11.;
+ float zs=mix(-.5,1.2,smoothstep(A.z,A.z+Y*46.,len));zs=max(zs,G*3.);float vis=smoothstep(-.02,.06,zs-hh+(S.a-.5)*.1)*step(0.,len)*(1.-side)*(1.-fa);
+ float ss=dot(r-vec2(9.,11.)*Y*(.4+U),vec2(-E.y,E.x))-wv*Y;col=mix(col,cold*.72,.62*smoothstep(hw+3.,hw-2.,abs(ss))*vis*(1.-fa*.4));
+ float weave=.86+.14*sin(len*1.25+across*.8)*sin(across*1.6);vec3 st=vec3(.125,.165,.27)*weave;st=mix(st,vec3(.90,.86,.78),smoothstep(1.3,.3,abs(abs(across)-hw*.6))*step(.0,sin(len*.55)));st+=.05*(1.-abs(across)/hw);st*=.82+.18*smoothstep(hw,-hw,across);
+ col=mix(col,st,smoothstep(.8,-.4,abs(across)-hw)*vis);
+ o=vec4(col,1);}`;
+function sh(k,x){var o=g.createShader(k);g.shaderSource(o,x);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.warn(g.getShaderInfoLog(o));return o}
+function prog(f){var p=g.createProgram();g.attachShader(p,sh(g.VERTEX_SHADER,VS));g.attachShader(p,sh(g.FRAGMENT_SHADER,f));g.linkProgram(p);return g.getProgramParameter(p,g.LINK_STATUS)?p:null}
+var p0=prog(BAKE),p1=prog(FS);if(!p0||!p1)return false;
+var U={};['R','O','E','B','A','D','Q','K','G','X','U','Y','s','w'].forEach(function(k){U[k]=g.getUniformLocation(p1,k)});
+function tex(){var t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);[[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]].forEach(function(q){g.texParameteri(g.TEXTURE_2D,q[0],q[1])});return t}
+var tS=null,tW=null,fb=g.createFramebuffer(),X,Y,dp,L=null,ready=false;
+/* exact distance to the letter edges (Felzenszwalb), so one small picture gives edges, bevels, piles and shadows */
+function edt(f,w,h){var n=Math.max(w,h),v=new Int32Array(n),z=new Float64Array(n+1),b=new Float64Array(n);function one(o,s,c){for(var q=0;q<c;q++)b[q]=f[o+q*s];var k=0;v[0]=0;z[0]=-1e20;z[1]=1e20;for(q=1;q<c;q++){var x;do{var r=v[k];x=(b[q]+q*q-b[r]-r*r)/(2*q-2*r)}while(x<=z[k]&&--k>-1);k++;v[k]=q;z[k]=x;z[k+1]=1e20}k=0;for(q=0;q<c;q++){while(z[k+1]<q)k++;var u=q-v[k];f[o+q*s]=u*u+b[v[k]]}}for(var x=0;x<w;x++)one(x,w,h);for(var y=0;y<h;y++)one(y*w,1,w)}
+function letters(){var tall=X/Y<1,rows=tall?['UN','STU','CK']:['UNSTUCK'],c=d.createElement('canvas').getContext('2d',{willReadFrequently:true}),F=function(z){return '900 '+z+'px Saira'};
+ function setup(z){c.font=F(z);try{c.fontStretch=tall?'semi-condensed':'ultra-condensed'}catch(e){}}
+ setup(100);var ws=rows.map(function(r){return c.measureText(r).width/100}),mw=Math.max.apply(0,ws),cap=.716,gap=.1,fs=tall?Math.min((X-36)/mw,Y*.193/cap):Math.min(X*.87/mw,Y*.5/cap),pad=90,bw=mw*fs+pad*2,bh=rows.length*cap*fs+(rows.length-1)*gap*fs+pad*2,sc=Math.min(1,900/bw,900/bh),w=Math.round(bw*sc),h=Math.round(bh*sc);
+ c.canvas.width=w;c.canvas.height=h;c.scale(sc,sc);setup(fs);c.fillStyle='white';var boxes=[],un=c.measureText('UN').width;
+ rows.forEach(function(r,j){var x=pad,yb=pad+(j+1)*cap*fs+j*gap*fs;r.split('').forEach(function(ch,i){var x0=pad+c.measureText(r.slice(0,i)).width;boxes.push([x0,yb-cap*fs,c.measureText(ch).width,cap*fs,ch,j,i])});c.fillText(r,x,yb)});
+ var im=c.getImageData(0,0,w,h).data,N=w*h,a=new Float64Array(N),b=new Float64Array(N),o=new Uint8Array(N*4);for(var i=0;i<N;i++){var v=im[i*4+3]/255;a[i]=v>=1?0:v<=0?1e20:Math.pow(Math.max(0,.5-v),2);b[i]=v<=0?0:v>=1?1e20:Math.pow(Math.max(0,v-.5),2)}edt(a,w,h);edt(b,w,h);
+ var gz=new Float32Array(N),gb=new Float32Array(N);for(var y=0;y<h;y++)for(var x=0;x<w;x++){i=y*w+x;var px=x/sc,py=y/sc,best=0,bd=1e9;for(var k=0;k<boxes.length;k++){var q=boxes[k],dx=Math.max(q[0]-px,0,px-q[0]-q[2]),dy=Math.max(q[1]-py,0,py-q[1]-q[3]),e=dx*dx+dy*dy;if(e<bd){bd=e;best=k}}q=boxes[best];var fy=Math.max(0,Math.min(1,(py-q[1])/q[3])),hid=tall?q[5]===0:q[6]<2;
+  var z=hid?-.8:(tall?.8:.72)-fy*.9+[.1,-.12,.06,-.2,.14][(tall?(q[5]===1?q[6]:3+q[6]):q[6]-2)%5];
+  var dl=tall?(q[5]/2*.8+fy*.2):1-(px-pad)/(bw-2*pad);
+  o[i*4]=Math.max(0,Math.min(255,((Math.sqrt(a[i])-Math.sqrt(b[i]))/80+.5)*255));o[i*4+3]=255;gz[i]=z;gb[i]=Math.max(0,Math.min(1,dl))}
+ function soft(f,rad){var tmp=new Float32Array(Math.max(w,h));function ln(o,s,c){var sum=0,j;for(j=-rad;j<=rad;j++)sum+=f[o+Math.max(0,Math.min(c-1,j))*s];for(j=0;j<c;j++){tmp[j]=sum/(2*rad+1);sum+=f[o+Math.min(c-1,j+rad+1)*s]-f[o+Math.max(0,j-rad)*s]}for(j=0;j<c;j++)f[o+j*s]=tmp[j]}for(var k=0;k<2;k++){for(var y=0;y<h;y++)ln(y*w,1,w);for(var x=0;x<w;x++)ln(x,w,h)}}
+ var rr=Math.max(3,Math.round(fs*.035*sc));soft(gz,rr);soft(gb,rr);for(i=0;i<N;i++){o[i*4+1]=(gz[i]*.5+.5)*255;o[i*4+2]=gb[i]*255}
+ if(tW)g.deleteTexture(tW);tW=tex();g.pixelStorei(g.UNPACK_ALIGNMENT,1);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,w,h,0,g.RGBA,g.UNSIGNED_BYTE,o);
+ var top=64,x1=tall?18-pad:(X-bw)/2-X*.02,o0,o1,at,dir;if(tall){o1=[x1,top+Y*.045-pad];o0=[x1,Y*.735-bh+pad];var nb=boxes[1];at=[nb[0]+nb[2]*.5,nb[1]+20];dir=[0,-1];L={em:14}}else{o1=[x1,top+(Y*.66-top-(bh-2*pad))/2-pad+Y*.02];o0=[x1-un/2,o1[1]];var kb=boxes[boxes.length-1];at=[kb[0]+kb[2]*.35,kb[1]+kb[3]*.47];dir=[.9925,-.122];L={em:kb[2]*.62}}
+ L={em:L.em,bw:bw,bh:bh,sc:sc,o0:o0,o1:o1,at:at,dir:dir,k:Math.max(16,Math.min(44,fs*.1)),s:tall?1:Math.min(1.7,X/900)}}
+function bake(){if(tS)g.deleteTexture(tS);tS=tex();g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,cv.width,cv.height,0,g.RGBA,g.UNSIGNED_BYTE,null);g.bindFramebuffer(g.FRAMEBUFFER,fb);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,tS,0);g.viewport(0,0,cv.width,cv.height);g.useProgram(p0);g.uniform2f(g.getUniformLocation(p0,'R'),cv.width,cv.height);g.uniform1f(g.getUniformLocation(p0,'D'),dp);g.drawArrays(g.TRIANGLES,0,3);g.bindFramebuffer(g.FRAMEBUFFER,null)}
+function size(){X=cv.clientWidth;Y=cv.clientHeight;dp=Math.min(W.devicePixelRatio||1,1.5);cv.width=Math.round(X*dp);cv.height=Math.round(Y*dp);bake();letters();draw()}
+var run=0,seen=true;
+function draw(){run=0;if(!L)return;var G=SC.pull,x=SC.bare?-9e3:L.o0[0]+(L.o1[0]-L.o0[0])*G,y=L.o0[1]+(L.o1[1]-L.o0[1])*G;g.viewport(0,0,cv.width,cv.height);g.useProgram(p1);g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,tS);g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,tW);g.uniform1i(U.s,0);g.uniform1i(U.w,1);
+ g.uniform2f(U.R,cv.width,cv.height);g.uniform1f(U.D,dp);g.uniform4f(U.B,x,y,L.bw,L.bh);g.uniform2f(U.O,L.o0[0],L.o0[1]);g.uniform2f(U.E,L.dir[0],L.dir[1]);g.uniform4f(U.A,x+L.at[0],y+L.at[1]-L.k*.9*Math.min(1,G*1.6),L.em,0);g.uniform1f(U.Q,SC.sink);g.uniform1f(U.G,G);g.uniform1f(U.K,L.k);g.uniform1f(U.X,1/L.sc);g.uniform1f(U.U,SC.taut);g.uniform1f(U.Y,L.s);g.drawArrays(g.TRIANGLES,0,3)}
+SC.dirty=function(){if(!run&&seen)run=requestAnimationFrame(draw)};
+new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen)SC.dirty()}).observe($('.stage'));
+addEventListener('resize',function(){if(cv.clientWidth!==X||Math.abs(cv.clientHeight-Y)>140)size()});
+cv.addEventListener('webglcontextlost',function(e){e.preventDefault();seen=false;SC.dirty=function(){};L=null;cv.remove();$('.stage').classList.add('lost')});
+(d.fonts?d.fonts.load('900 100px Saira','UNSTUCK'):Promise.resolve()).then(function(){size();cv.style.opacity=1;W.__sc=SC;W.__setup=performance.now()-t0});
+return true}
+/* what to say on the phone */
+var spot='';function say(){var v=$('[name=v]:checked').value,i=$('[name=i]:checked').value;$('#read').textContent='I have '+v+'. '+i+'. I am near '+$('#town').value+'.'+(spot?' My spot is '+spot+'.':'')}$('.ask').addEventListener('change',say);
+$('#spot').addEventListener('click',function(){var o=$('#spotnote'),b=this;if(!navigator.geolocation){o.textContent='This phone will not share its spot. Name the closest road or landmark instead.';return}o.textContent='Finding you.';navigator.geolocation.getCurrentPosition(function(p){spot=p.coords.latitude.toFixed(5)+', '+p.coords.longitude.toFixed(5);say();b.textContent='Update my spot';o.textContent='Good to about '+Math.max(1,Math.round(p.coords.accuracy*3.281))+' feet. It stays on your phone.'},function(){o.textContent='No luck finding you. Name the closest road or landmark instead.'},{enableHighAccuracy:true,timeout:12000})});
+if(!R.classList.contains('cine'))return;
+d.addEventListener('DOMContentLoaded',function(){
+if(!W.gsap||!W.ScrollTrigger||!startGL()){R.classList.remove('cine');return}
+gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
+var T=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.ride',start:'top top',end:'bottom bottom',scrub:.5}}),dr=function(){SC.dirty()};
+/* sink a little, strap snaps tight, then the pull comes in jerks */
+T.to(SC,{sink:1,duration:1.1,ease:'power1.inOut',onUpdate:dr},0).to('.s1',{y:function(){return innerHeight*.5},autoAlpha:0,duration:.9,ease:'power2.in'},.35)
+.to(SC,{taut:1,duration:.7,ease:'back.out(2.2)',onUpdate:dr},1.1)
+.to(SC,{pull:.24,duration:.7,ease:'power3.out',onUpdate:dr},1.7).to(SC,{pull:.52,duration:.9,ease:'power3.out',onUpdate:dr},2.5).to(SC,{pull:1,duration:1.6,ease:'power2.out',onUpdate:dr},3.4)
+.fromTo('.s2',{autoAlpha:0,y:26},{autoAlpha:1,y:0,duration:.45,ease:'power2.out'},1.35).to('.s2',{autoAlpha:0,y:-20,duration:.35},3.5)
+.fromTo('.s3',{autoAlpha:0,y:26},{autoAlpha:1,y:0,duration:.5,ease:'power2.out'},4).to({},{duration:.8},5);
+W.__tl=T});
+})();
+</script>
+</body>
+</html>
